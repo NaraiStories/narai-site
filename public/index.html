@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Narai ~ cinta dan harapan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#16120e;--ink-soft:#231e18;--parchment:#f7f2ea;--parchment-mid:#ede5d4;--parchment-deep:#e4d9c4;--gold:#c49a3c;--gold-light:#dbb96a;--gold-dim:rgba(196,154,60,0.2);--rust:#7d3b2a;--muted:#7a6e5f;--muted-light:#a89d8e;--white:#fdfaf5}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{background:var(--parchment);color:var(--ink);font-family:'Crimson Pro',Georgia,serif;font-size:18px;line-height:1.75;min-height:100vh}
+body::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");pointer-events:none;z-index:999}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:1.25rem 3.5rem;background:rgba(247,242,234,0.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--gold-dim)}
+.nav-brand{display:flex;flex-direction:column;gap:0.1rem;text-decoration:none;cursor:pointer;background:none;border:none}
+.nav-brand-name{font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-weight:400;letter-spacing:0.15em;color:var(--ink);text-transform:uppercase}
+.nav-brand-sub{font-family:'IM Fell English',serif;font-size:0.7rem;font-style:italic;color:var(--gold);letter-spacing:0.08em}
+.nav-right{display:flex;align-items:center;gap:2rem}
+.nav-link{font-size:0.8rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color 0.3s;background:none;border:none;cursor:pointer;font-family:'Crimson Pro',serif}
+.nav-link:hover{color:var(--ink)}
+.view{display:none}.view.active{display:block}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:8rem 3.5rem 4rem;position:relative;overflow:hidden}
+.hero-ghost{position:absolute;top:50%;right:-3rem;transform:translateY(-52%);font-family:'Cormorant Garamond',serif;font-size:clamp(10rem,22vw,28rem);font-weight:300;font-style:italic;color:transparent;-webkit-text-stroke:1px rgba(196,154,60,0.1);line-height:1;pointer-events:none;user-select:none;white-space:nowrap}
+.hero-tag{font-size:0.75rem;letter-spacing:0.35em;text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem;animation:fadeUp 1s ease 0.2s both}
+.hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(3.5rem,7.5vw,8rem);font-weight:300;line-height:1.0;letter-spacing:-0.02em;max-width:12ch;animation:fadeUp 1s ease 0.4s both}
+.hero-title em{font-style:italic;color:var(--gold)}
+.hero-line{width:3.5rem;height:1px;background:var(--gold);margin:2rem 0;animation:fadeUp 1s ease 0.6s both}
+.hero-sub{max-width:44ch;font-size:1.05rem;color:var(--muted);line-height:1.85;animation:fadeUp 1s ease 0.8s both}
+.hero-actions{margin-top:2.5rem;display:flex;gap:2rem;align-items:center;animation:fadeUp 1s ease 1s both}
+.btn-dark{font-family:'Crimson Pro',serif;font-size:0.85rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--parchment);background:var(--ink);border:none;padding:0.8rem 2rem;cursor:pointer;text-decoration:none;display:inline-block;transition:background 0.3s,transform 0.2s}
+.btn-dark:hover{background:var(--gold);transform:translateY(-2px)}
+.btn-text{font-family:'Crimson Pro',serif;font-size:0.85rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);background:none;border:none;cursor:pointer;text-decoration:none;border-bottom:1px solid var(--gold-dim);padding-bottom:2px;transition:color 0.3s,border-color 0.3s}
+.btn-text:hover{color:var(--ink);border-color:var(--gold)}
+.stories-section{padding:5rem 3.5rem 6rem;background:var(--parchment-mid);min-height:60vh}
+.section-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:3rem}
+.section-eyebrow{font-size:0.72rem;letter-spacing:0.35em;text-transform:uppercase;color:var(--gold);margin-bottom:0.5rem}
+.section-heading{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,3.5vw,3rem);font-weight:300;line-height:1.1}
+.filters{display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:3rem}
+.filter-btn{font-family:'Crimson Pro',serif;font-size:0.75rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);background:transparent;border:1px solid var(--gold-dim);padding:0.4rem 1rem;cursor:pointer;transition:all 0.3s}
+.filter-btn:hover,.filter-btn.active{background:var(--ink);color:var(--parchment);border-color:var(--ink)}
+.stories-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1.5px}
+.story-card{background:var(--parchment);padding:2.5rem;position:relative;overflow:hidden;cursor:pointer;border:1px solid rgba(196,154,60,0.12);transition:transform 0.35s ease,box-shadow 0.35s ease}
+.story-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform 0.35s ease}
+.story-card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(22,18,14,0.08)}
+.story-card:hover::after{transform:scaleX(1)}
+.card-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1.2rem}
+.card-genre{font-size:0.68rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold)}
+.card-lang{font-size:0.68rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted-light);background:var(--parchment-deep);padding:0.2rem 0.6rem}
+.card-title{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:400;line-height:1.25;margin-bottom:0.85rem}
+.card-excerpt{font-size:0.9rem;color:var(--muted);line-height:1.7;margin-bottom:1.5rem;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.card-meta{display:flex;align-items:center;gap:0.75rem;font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted-light)}
+.meta-dot{width:3px;height:3px;border-radius:50%;background:var(--gold-dim);flex-shrink:0}
+.card-badge{position:absolute;top:1.2rem;right:1.2rem;font-size:0.6rem;letter-spacing:0.18em;text-transform:uppercase;padding:0.2rem 0.55rem;background:rgba(196,154,60,0.12);color:var(--gold)}
+.card-num{position:absolute;bottom:1.5rem;right:2rem;font-family:'Cormorant Garamond',serif;font-size:3.5rem;font-weight:300;color:rgba(196,154,60,0.07);line-height:1;pointer-events:none}
+.card-chapters{font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);margin-top:0.5rem}
+.novel-page{padding:8rem 3.5rem 6rem;max-width:900px;margin:0 auto}
+.novel-page-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2.5rem,5vw,4.5rem);font-weight:300;line-height:1.05;margin-bottom:1rem}
+.novel-page-synopsis{font-size:1.05rem;color:var(--muted);line-height:1.85;max-width:60ch;margin-bottom:2rem}
+.novel-page-meta{display:flex;gap:1.5rem;align-items:center;margin-bottom:2.5rem;flex-wrap:wrap}
+.novel-meta-item{font-size:0.72rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted-light)}
+.novel-meta-item span{color:var(--gold);margin-right:0.4rem}
+.novel-divider{width:100%;height:1px;background:var(--gold-dim);margin:2.5rem 0}
+.episode-list{display:flex;flex-direction:column;gap:2px}
+.episode-row{display:flex;align-items:center;justify-content:space-between;padding:1.5rem 2rem;background:var(--white);border:1px solid rgba(196,154,60,0.1);cursor:pointer;transition:border-color 0.3s,transform 0.2s}
+.episode-row:hover{border-color:var(--gold);transform:translateX(4px)}
+.episode-row-left{display:flex;align-items:center;gap:1.5rem;flex:1}
+.episode-num-label{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:300;color:var(--gold);min-width:5rem;white-space:nowrap}
+.episode-title{font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-weight:400;line-height:1.2}
+.episode-date{font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted-light);margin-top:0.2rem}
+.reader{padding:9rem 0 6rem;max-width:700px;margin:0 auto;padding-left:2rem;padding-right:2rem}
+.reader-back{font-size:0.75rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);background:none;border:none;cursor:pointer;font-family:'Crimson Pro',serif;margin-bottom:3rem;display:flex;align-items:center;gap:0.5rem;transition:color 0.3s}
+.reader-back:hover{color:var(--ink)}
+.reader-breadcrumb{font-size:0.75rem;letter-spacing:0.15em;color:var(--muted-light);margin-bottom:0.5rem;text-transform:uppercase}
+.reader-breadcrumb span{color:var(--gold)}
+.reader-meta{display:flex;gap:1rem;align-items:center;margin-bottom:1.5rem}
+.reader-genre{font-size:0.7rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold)}
+.reader-lang{font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted-light)}
+.reader-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2.2rem,5vw,4rem);font-weight:300;line-height:1.1;margin-bottom:0.5rem}
+.reader-ep-label{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-style:italic;color:var(--gold);margin-bottom:0.75rem}
+.reader-byline{font-size:0.85rem;letter-spacing:0.1em;color:var(--muted);margin-bottom:0.5rem;font-style:italic}
+.reader-date{font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted-light);margin-bottom:3rem}
+.reader-divider{display:flex;align-items:center;gap:1rem;margin-bottom:3rem}
+.reader-divider::before,.reader-divider::after{content:'';flex:1;height:1px;background:var(--gold-dim)}
+.reader-divider span{color:var(--gold);font-size:0.9rem}
+.reader-body{font-family:'IM Fell English',serif;font-size:1.15rem;line-height:2;color:var(--ink-soft)}
+.reader-body p{margin-bottom:1.75rem}
+.reader-body p:first-child::first-letter{font-family:'Cormorant Garamond',serif;font-size:4rem;font-weight:600;float:left;line-height:0.8;margin-right:0.1em;margin-top:0.15em;color:var(--gold)}
+.reader-nav{display:flex;justify-content:space-between;align-items:center;margin-top:4rem;padding-top:2rem;border-top:1px solid var(--gold-dim)}
+.about-page{min-height:100vh;padding:9rem 3.5rem 6rem;max-width:1100px;margin:0 auto}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start;margin-top:3rem}
+.about-text h2{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,4vw,3.5rem);font-weight:300;line-height:1.15;margin-bottom:1.5rem}
+.about-text h2 em{font-style:italic;color:var(--gold)}
+.about-text p{color:var(--muted);line-height:1.9;margin-bottom:1.25rem;font-size:1rem}
+.about-quote{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-style:italic;font-weight:300;line-height:1.6;color:var(--ink-soft);border-left:3px solid var(--gold);padding-left:1.75rem;margin-bottom:3rem}
+.about-tags{display:flex;flex-wrap:wrap;gap:0.5rem}
+.about-tag{font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);border:1px solid var(--gold-dim);padding:0.35rem 0.9rem}
+footer{background:var(--ink);padding:2.5rem 3.5rem;display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(196,154,60,0.2)}
+.footer-brand{font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:300;letter-spacing:0.2em;color:var(--parchment)}
+.footer-brand span{font-family:'IM Fell English',serif;font-style:italic;color:var(--gold);font-size:0.85rem}
+.footer-note{font-size:0.75rem;letter-spacing:0.1em;color:rgba(247,242,234,0.3)}
+.loading{text-align:center;padding:4rem;font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:300;font-style:italic;color:var(--muted)}
+.loading::after{content:'';display:inline-block;width:1em;height:1em;border:2px solid var(--gold-dim);border-top-color:var(--gold);border-radius:50%;animation:spin 0.8s linear infinite;vertical-align:middle;margin-left:0.75rem}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity 0.7s ease,transform 0.7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@media(max-width:768px){nav{padding:1rem 1.5rem}.hero,.stories-section,.about-page,.novel-page{padding-left:1.5rem;padding-right:1.5rem}.about-grid{grid-template-columns:1fr}footer{flex-direction:column;gap:1rem;text-align:center}.hero-ghost{display:none}}
+</style>
+</head>
+<body>
+
+<nav>
+  <button class="nav-brand" onclick="showView('home')">
+    <span class="nav-brand-name">Narai</span>
+    <span class="nav-brand-sub">~ cinta dan harapan</span>
+  </button>
+  <div class="nav-right">
+    <button class="nav-link" onclick="showView('home')">Home</button>
+    <button class="nav-link" onclick="showView('stories')">Writing</button>
+    <button class="nav-link" onclick="showView('about')">About</button>
+  </div>
+</nav>
+
+<!-- HOME -->
+<div id="view-home" class="view active">
+  <section class="hero">
+    <div class="hero-ghost">Narai</div>
+    <p class="hero-tag">Fiction · Novel · Short Stories · Bahasa &amp; English</p>
+    <h1 class="hero-title">Cerita lahir dari <em>cinta</em> dan harapan</h1>
+    <div class="hero-line"></div>
+    <p class="hero-sub">A writer's home. Stories that breathe across two languages — about adventure, family, imagination, and the quiet courage of being truly yourself.</p>
+    <div class="hero-actions">
+      <button class="btn-dark" onclick="showView('stories')">Baca Cerita</button>
+      <button class="btn-text" onclick="showView('about')">Tentang Narai</button>
+    </div>
+  </section>
+  <section class="stories-section">
+    <div class="section-header reveal">
+      <div><p class="section-eyebrow">Terbaru</p><h2 class="section-heading">Cerita Pilihan</h2></div>
+      <button class="btn-text" onclick="showView('stories')">Semua tulisan →</button>
+    </div>
+    <div class="stories-grid" id="home-grid"><div class="loading">Memuat cerita</div></div>
+  </section>
+  <footer><div class="footer-brand">Narai <span>~ cinta dan harapan</span></div><div class="footer-note">Menulis adalah cara pulang ke diri sendiri.</div><div class="footer-note">© 2026 Narai</div></footer>
+</div>
+
+<!-- ALL STORIES -->
+<div id="view-stories" class="view">
+  <section class="stories-section" style="padding-top:8rem">
+    <div class="section-header reveal">
+      <div><p class="section-eyebrow">Semua Tulisan</p><h2 class="section-heading">The Writing</h2></div>
+    </div>
+    <div class="filters">
+      <button class="filter-btn active" onclick="filterStories('all',this)">All</button>
+      <button class="filter-btn" onclick="filterStories('English',this)">English</button>
+      <button class="filter-btn" onclick="filterStories('Indonesian',this)">Bahasa Indonesia</button>
+      <button class="filter-btn" onclick="filterStories('Novel',this)">Novel</button>
+      <button class="filter-btn" onclick="filterStories('Short Story',this)">Short Story</button>
+      <button class="filter-btn" onclick="filterStories('Flash Fiction',this)">Flash Fiction</button>
+    </div>
+    <div class="stories-grid" id="stories-grid"><div class="loading">Memuat cerita</div></div>
+  </section>
+  <footer><div class="footer-brand">Narai <span>~ cinta dan harapan</span></div><div class="footer-note">Menulis adalah cara pulang ke diri sendiri.</div><div class="footer-note">© 2026 Narai</div></footer>
+</div>
+
+<!-- NOVEL PAGE -->
+<div id="view-novel" class="view">
+  <div class="novel-page" id="novel-page-content"></div>
+  <footer><div class="footer-brand">Narai <span>~ cinta dan harapan</span></div><div class="footer-note">© 2026 Narai</div><div></div></footer>
+</div>
+
+<!-- READER -->
+<div id="view-reader" class="view">
+  <article class="reader" id="reader-content"></article>
+  <footer><div class="footer-brand">Narai <span>~ cinta dan harapan</span></div><div class="footer-note">© 2026 Narai</div><div></div></footer>
+</div>
+
+<!-- ABOUT -->
+<div id="view-about" class="view">
+  <div class="about-page">
+    <p class="section-eyebrow reveal">Penulis</p>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <h2>A woman who kept<br><em>stories inside</em><br>for too long</h2>
+        <p>Saya sudah menulis di dalam kepala sejak SMP — dunia yang dibangun dengan diam, karakter yang menolak untuk pergi. Bertahun-tahun saya membawa mereka ke mana-mana sambil menjalani semua hal lainnya.</p>
+        <p>Narai adalah tempat mereka akhirnya bisa hidup. Narai artinya harapan — sebuah kata yang saya pilih bukan karena indah, tapi karena jujur.</p>
+        <p>Cerita di sini ditulis dalam dua bahasa, karena ada perasaan yang hanya bisa hidup dalam satu bahasa pada satu waktu.</p>
+        <br>
+        <div class="about-tags">
+          <span class="about-tag">Fiksi</span><span class="about-tag">Novel</span><span class="about-tag">Petualangan</span>
+          <span class="about-tag">Keluarga</span><span class="about-tag">Imajinasi</span>
+          <span class="about-tag">Bahasa Indonesia</span><span class="about-tag">English</span>
+        </div>
+      </div>
+      <div class="about-aside reveal">
+        <div class="about-quote">"Menulis bukan tentang menjadi penulis. Ini tentang akhirnya berani berbicara dengan suara sendiri."</div>
+        <div class="about-quote" style="font-size:1.1rem">"Some stories are born in English. Some can only breathe in Indonesian. Both are true here."</div>
+      </div>
+    </div>
+  </div>
+  <footer><div class="footer-brand">Narai <span>~ cinta dan harapan</span></div><div class="footer-note">Menulis adalah cara pulang ke diri sendiri.</div><div class="footer-note">© 2026 Narai</div></footer>
+</div>
+
+<script>
+// ── STATE ──
+let allData = { stories: [], novels: [] };
+let currentFilter = 'all';
+let dataLoaded = false;
+
+// ── FETCH FROM API ──
+async function loadData() {
+  try {
+    const res = await fetch('/api/stories');
+    const data = await res.json();
+    allData = data;
+    dataLoaded = true;
+    renderHomeGrid();
+    renderStoriesGrid(currentFilter);
+  } catch(e) {
+    document.querySelectorAll('.loading').forEach(el => {
+      el.textContent = 'Gagal memuat cerita. Coba refresh halaman.';
+      el.style.cssText += ';color:var(--rust)';
+    });
+  }
+}
+
+// ── NAV ──
+function showView(name) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById('view-' + name).classList.add('active');
+  window.scrollTo(0,0);
+  if(name==='home') renderHomeGrid();
+  if(name==='stories') renderStoriesGrid(currentFilter);
+  setTimeout(observeReveals, 100);
+}
+
+// ── REVEAL ──
+const ro = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting){e.target.classList.add('visible');ro.unobserve(e.target);} });
+},{threshold:0.1});
+function observeReveals(){document.querySelectorAll('.reveal:not(.visible)').forEach(el=>ro.observe(el));}
+
+// ── RENDER GRIDS ──
+function renderHomeGrid() {
+  const items = [
+    ...allData.novels.map(n=>({...n,_type:'novel'})),
+    ...allData.stories.map(s=>({...s,_type:'standalone'}))
+  ].slice(0,3);
+  const g = document.getElementById('home-grid');
+  if(!dataLoaded){g.innerHTML='<div class="loading">Memuat cerita</div>';return;}
+  g.innerHTML = items.length ? '' : '<div style="padding:3rem;color:var(--muted);font-family:Cormorant Garamond,serif;font-size:1.3rem;font-style:italic">Belum ada cerita.</div>';
+  items.forEach((s,i) => g.appendChild(makeCard(s,i)));
+  observeReveals();
+}
+
+function renderStoriesGrid(filter) {
+  currentFilter = filter;
+  let items = [
+    ...allData.novels.map(n=>({...n,_type:'novel'})),
+    ...allData.stories.map(s=>({...s,_type:'standalone'}))
+  ];
+  if(filter!=='all') items = items.filter(s => s.lang===filter || s.genre===filter);
+  const g = document.getElementById('stories-grid');
+  if(!dataLoaded){g.innerHTML='<div class="loading">Memuat cerita</div>';return;}
+  g.innerHTML = items.length ? '' : '<div style="padding:3rem;color:var(--muted);font-family:Cormorant Garamond,serif;font-size:1.3rem;font-style:italic">Tidak ada cerita di kategori ini.</div>';
+  items.forEach((s,i) => g.appendChild(makeCard(s,i)));
+  observeReveals();
+}
+
+function filterStories(f,btn){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderStoriesGrid(f);
+}
+
+// ── CARD ──
+function makeCard(s,i){
+  const isNovel = s._type==='novel';
+  const epCount = isNovel ? (s.episodes||[]).length : 0;
+  const div = document.createElement('div');
+  div.className='story-card reveal';
+  div.innerHTML=`
+    ${isNovel?'<div class="card-badge">Novel</div>':''}
+    <div class="card-top">
+      <span class="card-genre">${s.genre}</span>
+      <span class="card-lang">${s.lang==='Indonesian'?'ID':s.lang==='English'?'EN':'ID/EN'}</span>
+    </div>
+    <h3 class="card-title">${s.title}</h3>
+    <p class="card-excerpt">${s.excerpt}</p>
+    ${isNovel?`<div class="card-chapters">✦ ${epCount} ${s.episodeLabel||'Episode'} tersedia</div>`:''}
+    <div class="card-meta" style="margin-top:${isNovel?'0.75rem':'0'}">
+      <span>${s.genre}</span><div class="meta-dot"></div>
+      <span>${s.lang}</span><div class="meta-dot"></div>
+      <span>${fmtDate(s.date)}</span>
+    </div>
+    <div class="card-num">${String(i+1).padStart(2,'0')}</div>
+  `;
+  div.onclick = () => isNovel ? openNovelPage(s.id) : openReader(s.id, null);
+  return div;
+}
+
+// ── NOVEL PAGE ──
+function openNovelPage(novelId){
+  const novel = allData.novels.find(n=>n.id===novelId);
+  if(!novel) return;
+  const eps = novel.episodes||[];
+  const label = novel.episodeLabel||'Episode';
+  const epRows = eps.length
+    ? eps.map((ep,i)=>`
+        <div class="episode-row" onclick="openReader('${novelId}','${ep.id}')">
+          <div class="episode-row-left">
+            <div class="episode-num-label">${label} ${i+1}</div>
+            <div>
+              <div class="episode-title">${ep.title}</div>
+              <div class="episode-date">${fmtDate(ep.date)}</div>
+            </div>
+          </div>
+          <span style="font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold)">↗ Baca</span>
+        </div>`).join('')
+    : '<div style="padding:2rem;text-align:center;color:var(--muted);font-style:italic">Belum ada episode.</div>';
+
+  document.getElementById('novel-page-content').innerHTML=`
+    <button class="reader-back" onclick="showView('stories')">← Kembali</button>
+    <div class="novel-page-meta">
+      <span class="novel-meta-item"><span>Genre</span>${novel.genre}</span>
+      <span class="novel-meta-item"><span>Bahasa</span>${novel.lang}</span>
+      <span class="novel-meta-item"><span>${label}</span>${eps.length}</span>
+    </div>
+    <h1 class="novel-page-title">${novel.title}</h1>
+    <p class="novel-page-synopsis">${novel.excerpt}</p>
+    ${eps.length?`<button class="btn-dark" onclick="openReader('${novelId}','${eps[0].id}')">Mulai Membaca</button>`:''}
+    <div class="novel-divider"></div>
+    <p class="section-eyebrow" style="margin-bottom:1.5rem">Daftar ${label}</p>
+    <div class="episode-list">${epRows}</div>
+  `;
+  showView('novel');
+}
+
+// ── READER ──
+function openReader(id, epId){
+  let title,genre,lang,date,content,epLabel=null,epNum=null,novelId=null,novelTitle=null,prevEpId=null,nextEpId=null;
+  if(epId){
+    const novel = allData.novels.find(n=>n.id===id);
+    if(!novel) return;
+    const eps = novel.episodes||[];
+    const ep = eps.find(e=>e.id===epId);
+    if(!ep) return;
+    const idx = eps.findIndex(e=>e.id===epId);
+    title=ep.title;genre=novel.genre;lang=novel.lang;date=ep.date;content=ep.content;
+    epLabel=novel.episodeLabel||'Episode';epNum=idx+1;novelId=novel.id;novelTitle=novel.title;
+    prevEpId=idx>0?eps[idx-1].id:null;
+    nextEpId=idx<eps.length-1?eps[idx+1].id:null;
+  } else {
+    const s = allData.stories.find(s=>s.id===id);
+    if(!s) return;
+    title=s.title;genre=s.genre;lang=s.lang;date=s.date;content=s.content;
+  }
+  const paras=(content||'').split('\n\n').filter(p=>p.trim()).map(p=>`<p>${p.replace(/\n/g,'<br>')}</p>`).join('');
+  const navHtml=epId?`
+    <div class="reader-nav">
+      ${prevEpId?`<button class="btn-text" onclick="openReader('${novelId}','${prevEpId}')">← ${epLabel} Sebelumnya</button>`:'<span></span>'}
+      <button class="btn-text" onclick="openNovelPage('${novelId}')">↑ Daftar ${epLabel}</button>
+      ${nextEpId?`<button class="btn-text" onclick="openReader('${novelId}','${nextEpId}')">${epLabel} Berikutnya →</button>`:'<span></span>'}
+    </div>`:'';
+  document.getElementById('reader-content').innerHTML=`
+    <button class="reader-back" onclick="${epId?`openNovelPage('${novelId}')`:"showView('stories')"}">← Kembali</button>
+    ${novelTitle?`<div class="reader-breadcrumb">${novelTitle} <span>/ ${epLabel} ${epNum}</span></div>`:''}
+    <div class="reader-meta"><span class="reader-genre">${genre}</span><span class="reader-lang">${lang}</span></div>
+    ${epLabel?`<div class="reader-ep-label">${epLabel} ${epNum}</div>`:''}
+    <h1 class="reader-title">${title}</h1>
+    <p class="reader-byline">oleh Narai</p>
+    <p class="reader-date">${fmtDate(date)}</p>
+    <div class="reader-divider"><span>✦</span></div>
+    <div class="reader-body">${paras}</div>
+    ${navHtml}
+  `;
+  showView('reader');
+}
+
+function fmtDate(d){
+  if(!d) return '';
+  try{return new Date(d).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});}
+  catch(e){return d;}
+}
+
+// INIT
+loadData();
+observeReveals();
+window.addEventListener('scroll', observeReveals);
+</script>
+</body>
+</html>
