@@ -7,10 +7,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#16120e;--ink-soft:#231e18;--parchment:#f7f2ea;--parchment-mid:#ede5d4;--parchment-deep:#e4d9c4;--gold:#c49a3c;--gold-light:#dbb96a;--gold-dim:rgba(196,154,60,0.2);--rust:#7d3b2a;--muted:#7a6e5f;--muted-light:#a89d8e;--white:#fdfaf5}
-*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+:root {
+  --ink:#16120e; --ink-soft:#231e18;
+  --parchment:#f7f2ea; --parchment-mid:#ede5d4; --parchment-deep:#e4d9c4;
+  --gold:#c49a3c; --gold-light:#dbb96a; --gold-dim:rgba(196,154,60,0.2);
+  --rust:#7d3b2a; --muted:#7a6e5f; --muted-light:#a89d8e; --white:#fdfaf5;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{background:var(--parchment);color:var(--ink);font-family:'Crimson Pro',Georgia,serif;font-size:18px;line-height:1.75;min-height:100vh}
 body::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");pointer-events:none;z-index:999}
+
+/* NAV */
 nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:1.25rem 3.5rem;background:rgba(247,242,234,0.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--gold-dim)}
 .nav-brand{display:flex;flex-direction:column;gap:0.1rem;text-decoration:none;cursor:pointer;background:none;border:none}
 .nav-brand-name{font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-weight:400;letter-spacing:0.15em;color:var(--ink);text-transform:uppercase}
@@ -18,7 +26,13 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content
 .nav-right{display:flex;align-items:center;gap:2rem}
 .nav-link{font-size:0.8rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color 0.3s;background:none;border:none;cursor:pointer;font-family:'Crimson Pro',serif}
 .nav-link:hover{color:var(--ink)}
+.nav-admin-btn{font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--parchment);background:var(--ink);border:none;padding:0.5rem 1.2rem;cursor:pointer;font-family:'Crimson Pro',serif;transition:background 0.3s}
+.nav-admin-btn:hover{background:var(--gold)}
+
+/* VIEWS */
 .view{display:none}.view.active{display:block}
+
+/* HERO */
 .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:8rem 3.5rem 4rem;position:relative;overflow:hidden}
 .hero-ghost{position:absolute;top:50%;right:-3rem;transform:translateY(-52%);font-family:'Cormorant Garamond',serif;font-size:clamp(10rem,22vw,28rem);font-weight:300;font-style:italic;color:transparent;-webkit-text-stroke:1px rgba(196,154,60,0.1);line-height:1;pointer-events:none;user-select:none;white-space:nowrap}
 .hero-tag{font-size:0.75rem;letter-spacing:0.35em;text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem;animation:fadeUp 1s ease 0.2s both}
@@ -27,17 +41,29 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content
 .hero-line{width:3.5rem;height:1px;background:var(--gold);margin:2rem 0;animation:fadeUp 1s ease 0.6s both}
 .hero-sub{max-width:44ch;font-size:1.05rem;color:var(--muted);line-height:1.85;animation:fadeUp 1s ease 0.8s both}
 .hero-actions{margin-top:2.5rem;display:flex;gap:2rem;align-items:center;animation:fadeUp 1s ease 1s both}
+
+/* BUTTONS */
 .btn-dark{font-family:'Crimson Pro',serif;font-size:0.85rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--parchment);background:var(--ink);border:none;padding:0.8rem 2rem;cursor:pointer;text-decoration:none;display:inline-block;transition:background 0.3s,transform 0.2s}
 .btn-dark:hover{background:var(--gold);transform:translateY(-2px)}
 .btn-text{font-family:'Crimson Pro',serif;font-size:0.85rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);background:none;border:none;cursor:pointer;text-decoration:none;border-bottom:1px solid var(--gold-dim);padding-bottom:2px;transition:color 0.3s,border-color 0.3s}
 .btn-text:hover{color:var(--ink);border-color:var(--gold)}
+.btn-gold{font-family:'Crimson Pro',serif;font-size:0.8rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--ink);background:var(--gold);border:none;padding:0.65rem 1.5rem;cursor:pointer;transition:background 0.3s}
+.btn-gold:hover{background:var(--gold-light)}
+.btn-outline{font-family:'Crimson Pro',serif;font-size:0.78rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);background:transparent;border:1px solid var(--gold-dim);padding:0.5rem 1.1rem;cursor:pointer;transition:all 0.3s}
+.btn-outline:hover{border-color:var(--gold);color:var(--ink)}
+
+/* SECTION SHARED */
 .stories-section{padding:5rem 3.5rem 6rem;background:var(--parchment-mid);min-height:60vh}
 .section-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:3rem}
 .section-eyebrow{font-size:0.72rem;letter-spacing:0.35em;text-transform:uppercase;color:var(--gold);margin-bottom:0.5rem}
 .section-heading{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,3.5vw,3rem);font-weight:300;line-height:1.1}
+
+/* FILTERS */
 .filters{display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:3rem}
 .filter-btn{font-family:'Crimson Pro',serif;font-size:0.75rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);background:transparent;border:1px solid var(--gold-dim);padding:0.4rem 1rem;cursor:pointer;transition:all 0.3s}
 .filter-btn:hover,.filter-btn.active{background:var(--ink);color:var(--parchment);border-color:var(--ink)}
+
+/* STORY CARDS */
 .stories-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1.5px}
 .story-card{background:var(--parchment);padding:2.5rem;position:relative;overflow:hidden;cursor:pointer;border:1px solid rgba(196,154,60,0.12);transition:transform 0.35s ease,box-shadow 0.35s ease}
 .story-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform 0.35s ease}
@@ -53,13 +79,18 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content
 .card-badge{position:absolute;top:1.2rem;right:1.2rem;font-size:0.6rem;letter-spacing:0.18em;text-transform:uppercase;padding:0.2rem 0.55rem;background:rgba(196,154,60,0.12);color:var(--gold)}
 .card-num{position:absolute;bottom:1.5rem;right:2rem;font-family:'Cormorant Garamond',serif;font-size:3.5rem;font-weight:300;color:rgba(196,154,60,0.07);line-height:1;pointer-events:none}
 .card-chapters{font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);margin-top:0.5rem}
+
+/* NOVEL PAGE */
 .novel-page{padding:8rem 3.5rem 6rem;max-width:900px;margin:0 auto}
+.novel-page-header{margin-bottom:3rem}
 .novel-page-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2.5rem,5vw,4.5rem);font-weight:300;line-height:1.05;margin-bottom:1rem}
 .novel-page-synopsis{font-size:1.05rem;color:var(--muted);line-height:1.85;max-width:60ch;margin-bottom:2rem}
 .novel-page-meta{display:flex;gap:1.5rem;align-items:center;margin-bottom:2.5rem;flex-wrap:wrap}
 .novel-meta-item{font-size:0.72rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted-light)}
 .novel-meta-item span{color:var(--gold);margin-right:0.4rem}
 .novel-divider{width:100%;height:1px;background:var(--gold-dim);margin:2.5rem 0}
+
+/* EPISODE LIST */
 .episode-list{display:flex;flex-direction:column;gap:2px}
 .episode-row{display:flex;align-items:center;justify-content:space-between;padding:1.5rem 2rem;background:var(--white);border:1px solid rgba(196,154,60,0.1);cursor:pointer;transition:border-color 0.3s,transform 0.2s}
 .episode-row:hover{border-color:var(--gold);transform:translateX(4px)}
@@ -67,6 +98,12 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content
 .episode-num-label{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:300;color:var(--gold);min-width:5rem;white-space:nowrap}
 .episode-title{font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-weight:400;line-height:1.2}
 .episode-date{font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted-light);margin-top:0.2rem}
+.episode-status-badge{font-size:0.6rem;letter-spacing:0.18em;text-transform:uppercase;padding:0.2rem 0.6rem;flex-shrink:0}
+.ep-published{background:rgba(196,154,60,0.1);color:var(--gold)}
+.ep-draft{background:var(--parchment-deep);color:var(--muted-light)}
+.episode-empty{padding:3rem;text-align:center;color:var(--muted);font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:300;font-style:italic;border:1px dashed var(--gold-dim)}
+
+/* READER */
 .reader{padding:9rem 0 6rem;max-width:700px;margin:0 auto;padding-left:2rem;padding-right:2rem}
 .reader-back{font-size:0.75rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);background:none;border:none;cursor:pointer;font-family:'Crimson Pro',serif;margin-bottom:3rem;display:flex;align-items:center;gap:0.5rem;transition:color 0.3s}
 .reader-back:hover{color:var(--ink)}
@@ -86,6 +123,8 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content
 .reader-body p{margin-bottom:1.75rem}
 .reader-body p:first-child::first-letter{font-family:'Cormorant Garamond',serif;font-size:4rem;font-weight:600;float:left;line-height:0.8;margin-right:0.1em;margin-top:0.15em;color:var(--gold)}
 .reader-nav{display:flex;justify-content:space-between;align-items:center;margin-top:4rem;padding-top:2rem;border-top:1px solid var(--gold-dim)}
+
+/* ABOUT */
 .about-page{min-height:100vh;padding:9rem 3.5rem 6rem;max-width:1100px;margin:0 auto}
 .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start;margin-top:3rem}
 .about-text h2{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,4vw,3.5rem);font-weight:300;line-height:1.15;margin-bottom:1.5rem}
@@ -94,21 +133,90 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content
 .about-quote{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-style:italic;font-weight:300;line-height:1.6;color:var(--ink-soft);border-left:3px solid var(--gold);padding-left:1.75rem;margin-bottom:3rem}
 .about-tags{display:flex;flex-wrap:wrap;gap:0.5rem}
 .about-tag{font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);border:1px solid var(--gold-dim);padding:0.35rem 0.9rem}
+
+/* ADMIN */
+.admin{padding:7rem 3.5rem 5rem;min-height:100vh}
+.admin-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:2rem;padding-bottom:1.5rem;border-bottom:1px solid var(--gold-dim)}
+.admin-title{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:300}
+.admin-tabs{display:flex;gap:0.5rem;margin-bottom:2.5rem}
+.admin-tab{font-family:'Crimson Pro',serif;font-size:0.78rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);background:transparent;border:1px solid var(--gold-dim);padding:0.5rem 1.2rem;cursor:pointer;transition:all 0.3s}
+.admin-tab.active,.admin-tab:hover{background:var(--ink);color:var(--parchment);border-color:var(--ink)}
+.admin-section{display:none}.admin-section.active{display:block}
+.admin-stories{display:flex;flex-direction:column;gap:0.75rem;margin-bottom:2rem}
+.admin-row{display:flex;align-items:center;justify-content:space-between;padding:1.25rem 1.75rem;background:var(--white);border:1px solid rgba(196,154,60,0.12);transition:border-color 0.3s}
+.admin-row:hover{border-color:var(--gold)}
+.admin-row-left{flex:1;cursor:pointer}
+.admin-row-title{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:400;margin-bottom:0.25rem}
+.admin-row-meta{font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted-light);display:flex;gap:0.75rem;flex-wrap:wrap}
+.admin-row-actions{display:flex;gap:0.75rem;flex-shrink:0;margin-left:1rem}
+.btn-edit{font-family:'Crimson Pro',serif;font-size:0.72rem;letter-spacing:0.15em;text-transform:uppercase;background:var(--parchment-deep);color:var(--ink);border:none;padding:0.4rem 0.9rem;cursor:pointer;transition:all 0.3s}
+.btn-edit:hover{background:var(--gold);color:var(--parchment)}
+.btn-delete{font-family:'Crimson Pro',serif;font-size:0.72rem;letter-spacing:0.15em;text-transform:uppercase;background:transparent;color:var(--muted-light);border:1px solid var(--gold-dim);padding:0.4rem 0.9rem;cursor:pointer;transition:all 0.3s}
+.btn-delete:hover{background:var(--rust);color:var(--parchment);border-color:var(--rust)}
+.btn-chapters{font-family:'Crimson Pro',serif;font-size:0.72rem;letter-spacing:0.15em;text-transform:uppercase;background:rgba(196,154,60,0.1);color:var(--gold);border:1px solid var(--gold-dim);padding:0.4rem 0.9rem;cursor:pointer;transition:all 0.3s}
+.btn-chapters:hover{background:var(--gold);color:var(--parchment)}
+
+/* NOVEL EPISODES ADMIN */
+.novel-ep-header{display:flex;justify-content:space-between;align-items:center;padding:1rem 1.5rem;background:var(--parchment-deep);border:1px solid var(--gold-dim);border-bottom:none;cursor:pointer}
+.novel-ep-header-title{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:400}
+.novel-ep-header-meta{font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold)}
+.novel-ep-body{border:1px solid var(--gold-dim);border-top:none;padding:1rem 1.5rem;display:none}
+.novel-ep-body.open{display:block}
+.ep-admin-row{display:flex;align-items:center;justify-content:space-between;padding:0.85rem 1rem;border-bottom:1px solid var(--gold-dim);transition:background 0.2s}
+.ep-admin-row:last-child{border-bottom:none}
+.ep-admin-row:hover{background:var(--parchment)}
+.ep-admin-title{font-size:1rem;color:var(--ink-soft);flex:1}
+.ep-admin-meta{font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted-light);margin-top:0.15rem}
+.ep-admin-actions{display:flex;gap:0.5rem;margin-left:1rem}
+
+/* FORMS */
+.story-form{background:var(--white);border:1px solid var(--gold-dim);padding:3rem;max-width:800px;margin-bottom:3rem}
+.form-title{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:300;margin-bottom:2rem;padding-bottom:1rem;border-bottom:1px solid var(--gold-dim)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:1.5rem}
+.form-row-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.5rem;margin-bottom:1.5rem}
+.form-group{display:flex;flex-direction:column;gap:0.4rem;margin-bottom:1.5rem}
+.form-label{font-size:0.72rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--muted)}
+.form-label .form-hint{font-size:0.65rem;color:var(--muted-light);margin-left:0.5rem;text-transform:none;letter-spacing:0.05em}
+.form-input,.form-select,.form-textarea{font-family:'Crimson Pro',serif;font-size:1rem;color:var(--ink);background:var(--parchment);border:1px solid var(--gold-dim);padding:0.7rem 1rem;outline:none;width:100%;transition:border-color 0.3s}
+.form-input:focus,.form-select:focus,.form-textarea:focus{border-color:var(--gold);background:var(--white)}
+.form-textarea{min-height:120px;resize:vertical;line-height:1.7}
+#storyContent,#epContent{min-height:320px;font-size:1rem;line-height:1.8}
+.form-actions{display:flex;gap:1rem;align-items:center;margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--gold-dim)}
+.form-msg{font-size:0.8rem;color:var(--gold);margin-left:0.5rem}
+
+/* FOOTER */
 footer{background:var(--ink);padding:2.5rem 3.5rem;display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(196,154,60,0.2)}
 .footer-brand{font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:300;letter-spacing:0.2em;color:var(--parchment)}
 .footer-brand span{font-family:'IM Fell English',serif;font-style:italic;color:var(--gold);font-size:0.85rem}
 .footer-note{font-size:0.75rem;letter-spacing:0.1em;color:rgba(247,242,234,0.3)}
-.loading{text-align:center;padding:4rem;font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:300;font-style:italic;color:var(--muted)}
-.loading::after{content:'';display:inline-block;width:1em;height:1em;border:2px solid var(--gold-dim);border-top-color:var(--gold);border-radius:50%;animation:spin 0.8s linear infinite;vertical-align:middle;margin-left:0.75rem}
-@keyframes spin{to{transform:rotate(360deg)}}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;z-index:200;background:rgba(22,18,14,0.75);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:2rem}
+.modal-overlay.hidden{display:none}
+.modal-box{background:var(--parchment);border:1px solid var(--gold-dim);padding:2.5rem;max-width:420px;width:100%;text-align:center}
+.modal-box h3{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:300;margin-bottom:1rem}
+.modal-box p{color:var(--muted);margin-bottom:2rem;font-size:0.95rem}
+.modal-actions{display:flex;gap:1rem;justify-content:center}
+
+/* ANIMATIONS */
 @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
 .reveal{opacity:0;transform:translateY(24px);transition:opacity 0.7s ease,transform 0.7s ease}
 .reveal.visible{opacity:1;transform:translateY(0)}
-@media(max-width:768px){nav{padding:1rem 1.5rem}.hero,.stories-section,.about-page,.novel-page{padding-left:1.5rem;padding-right:1.5rem}.about-grid{grid-template-columns:1fr}footer{flex-direction:column;gap:1rem;text-align:center}.hero-ghost{display:none}}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  nav{padding:1rem 1.5rem}
+  .hero,.stories-section,.about-page,.admin,.novel-page{padding-left:1.5rem;padding-right:1.5rem}
+  .about-grid,.form-row,.form-row-3{grid-template-columns:1fr}
+  footer{flex-direction:column;gap:1rem;text-align:center}
+  .hero-ghost{display:none}
+  .admin-row{flex-wrap:wrap;gap:0.75rem}
+}
 </style>
 </head>
 <body>
 
+<!-- NAV -->
 <nav>
   <button class="nav-brand" onclick="showView('home')">
     <span class="nav-brand-name">Narai</span>
@@ -118,6 +226,7 @@ footer{background:var(--ink);padding:2.5rem 3.5rem;display:flex;justify-content:
     <button class="nav-link" onclick="showView('home')">Home</button>
     <button class="nav-link" onclick="showView('stories')">Writing</button>
     <button class="nav-link" onclick="showView('about')">About</button>
+    <button class="nav-admin-btn" onclick="showView('admin')">✦ Edit</button>
   </div>
 </nav>
 
@@ -139,7 +248,7 @@ footer{background:var(--ink);padding:2.5rem 3.5rem;display:flex;justify-content:
       <div><p class="section-eyebrow">Terbaru</p><h2 class="section-heading">Cerita Pilihan</h2></div>
       <button class="btn-text" onclick="showView('stories')">Semua tulisan →</button>
     </div>
-    <div class="stories-grid" id="home-grid"><div class="loading">Memuat cerita</div></div>
+    <div class="stories-grid" id="home-grid"></div>
   </section>
   <footer><div class="footer-brand">Narai <span>~ cinta dan harapan</span></div><div class="footer-note">Menulis adalah cara pulang ke diri sendiri.</div><div class="footer-note">© 2026 Narai</div></footer>
 </div>
@@ -150,7 +259,7 @@ footer{background:var(--ink);padding:2.5rem 3.5rem;display:flex;justify-content:
     <div class="section-header reveal">
       <div><p class="section-eyebrow">Semua Tulisan</p><h2 class="section-heading">The Writing</h2></div>
     </div>
-    <div class="filters">
+    <div class="filters" id="filters">
       <button class="filter-btn active" onclick="filterStories('all',this)">All</button>
       <button class="filter-btn" onclick="filterStories('English',this)">English</button>
       <button class="filter-btn" onclick="filterStories('Indonesian',this)">Bahasa Indonesia</button>
@@ -158,12 +267,12 @@ footer{background:var(--ink);padding:2.5rem 3.5rem;display:flex;justify-content:
       <button class="filter-btn" onclick="filterStories('Short Story',this)">Short Story</button>
       <button class="filter-btn" onclick="filterStories('Flash Fiction',this)">Flash Fiction</button>
     </div>
-    <div class="stories-grid" id="stories-grid"><div class="loading">Memuat cerita</div></div>
+    <div class="stories-grid" id="stories-grid"></div>
   </section>
   <footer><div class="footer-brand">Narai <span>~ cinta dan harapan</span></div><div class="footer-note">Menulis adalah cara pulang ke diri sendiri.</div><div class="footer-note">© 2026 Narai</div></footer>
 </div>
 
-<!-- NOVEL PAGE -->
+<!-- NOVEL PAGE (episode list) -->
 <div id="view-novel" class="view">
   <div class="novel-page" id="novel-page-content"></div>
   <footer><div class="footer-brand">Narai <span>~ cinta dan harapan</span></div><div class="footer-note">© 2026 Narai</div><div></div></footer>
@@ -201,93 +310,257 @@ footer{background:var(--ink);padding:2.5rem 3.5rem;display:flex;justify-content:
   <footer><div class="footer-brand">Narai <span>~ cinta dan harapan</span></div><div class="footer-note">Menulis adalah cara pulang ke diri sendiri.</div><div class="footer-note">© 2026 Narai</div></footer>
 </div>
 
-<script>
-// ── STATE ──
-let allData = { stories: [], novels: [] };
-let currentFilter = 'all';
-let dataLoaded = false;
+<!-- ADMIN -->
+<div id="view-admin" class="view">
+  <div class="admin">
+    <div class="admin-header">
+      <h2 class="admin-title">Ruang Penulis</h2>
+      <div style="display:flex;gap:0.75rem">
+        <button class="btn-gold" onclick="showStoryForm()">+ Cerita / Novel Baru</button>
+      </div>
+    </div>
 
-// ── FETCH FROM API ──
-async function loadData() {
+    <div class="admin-tabs">
+      <button class="admin-tab active" onclick="switchAdminTab('all',this)">Semua</button>
+      <button class="admin-tab" onclick="switchAdminTab('novel',this)">Novel</button>
+      <button class="admin-tab" onclick="switchAdminTab('short',this)">Short Stories</button>
+    </div>
+
+    <!-- Story Form -->
+    <div class="story-form" id="story-form" style="display:none">
+      <h3 class="form-title" id="form-title">Cerita Baru</h3>
+      <input type="hidden" id="editId">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Judul / Title *</label>
+          <input type="text" class="form-input" id="storyTitle" placeholder="Judul ceritamu...">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Genre</label>
+          <select class="form-select" id="storyGenre" onchange="toggleEpisodeFields()">
+            <option value="Short Story">Short Story</option>
+            <option value="Flash Fiction">Flash Fiction</option>
+            <option value="Novel">Novel (dengan episode)</option>
+            <option value="Poetry">Poetry</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Bahasa / Language</label>
+          <select class="form-select" id="storyLang">
+            <option value="Indonesian">Bahasa Indonesia</option>
+            <option value="English">English</option>
+            <option value="Both">Bilingual</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Status</label>
+          <select class="form-select" id="storyStatus">
+            <option value="published">Published</option>
+            <option value="draft">Draft</option>
+          </select>
+        </div>
+      </div>
+      <!-- Novel-only: episode label -->
+      <div class="form-group" id="episode-label-group" style="display:none">
+        <label class="form-label">Label Episode <span class="form-hint">— contoh: Bab, Chapter, Episode, Part</span></label>
+        <input type="text" class="form-input" id="episodeLabel" placeholder="Bab" style="max-width:200px">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Sinopsis / Excerpt *</label>
+        <textarea class="form-textarea" id="storyExcerpt" placeholder="Ringkasan singkat cerita..."></textarea>
+      </div>
+      <!-- Single-piece content (not for novels) -->
+      <div class="form-group" id="content-group">
+        <label class="form-label">Isi Cerita *</label>
+        <textarea class="form-textarea" id="storyContent" placeholder="Tulis ceritamu di sini...&#10;&#10;Paragraf baru = baris kosong di antara paragraf."></textarea>
+      </div>
+      <div id="novel-note" style="display:none;padding:1rem 1.5rem;background:rgba(196,154,60,0.08);border-left:3px solid var(--gold);margin-bottom:1.5rem;font-size:0.9rem;color:var(--muted)">
+        ✦ Simpan novel dulu, lalu tambahkan episode satu per satu dari panel admin.
+      </div>
+      <div class="form-actions">
+        <button class="btn-dark" onclick="saveStory()">Simpan</button>
+        <button class="btn-text" onclick="cancelStoryForm()">Batal</button>
+        <span class="form-msg" id="form-msg"></span>
+      </div>
+    </div>
+
+    <!-- Episode Form -->
+    <div class="story-form" id="ep-form" style="display:none">
+      <h3 class="form-title" id="ep-form-title">Tambah Episode</h3>
+      <input type="hidden" id="ep-novel-id">
+      <input type="hidden" id="ep-edit-id">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Judul Episode *</label>
+          <input type="text" class="form-input" id="epTitle" placeholder="Judul episode ini...">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Status</label>
+          <select class="form-select" id="epStatus">
+            <option value="published">Published</option>
+            <option value="draft">Draft</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Isi Episode *</label>
+        <textarea class="form-textarea" id="epContent" placeholder="Tulis episode ini...&#10;&#10;Paragraf baru = baris kosong."></textarea>
+      </div>
+      <div class="form-actions">
+        <button class="btn-dark" onclick="saveEpisode()">Simpan Episode</button>
+        <button class="btn-text" onclick="cancelEpForm()">Batal</button>
+        <span class="form-msg" id="ep-form-msg"></span>
+      </div>
+    </div>
+
+    <!-- Admin Story List -->
+    <div id="admin-list"></div>
+    <div id="admin-empty" style="text-align:center;padding:3rem;color:var(--muted);display:none">
+      <p style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:300">Belum ada cerita. Mulai menulis sekarang.</p>
+    </div>
+  </div>
+</div>
+
+<!-- DELETE MODAL -->
+<div class="modal-overlay hidden" id="delete-modal">
+  <div class="modal-box">
+    <h3>Hapus ini?</h3>
+    <p id="delete-modal-msg">Tindakan ini tidak bisa dibatalkan.</p>
+    <div class="modal-actions">
+      <button class="btn-dark" id="confirm-delete-btn">Ya, hapus</button>
+      <button class="btn-text" onclick="closeModal()">Batal</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════
+// DATA
+// ═══════════════════════════════════════════
+const KEY = 'narai_v2';
+
+function getData() {
   try {
-    const res = await fetch('/api/stories');
-    const data = await res.json();
-    allData = data;
-    dataLoaded = true;
-    renderHomeGrid();
-    renderStoriesGrid(currentFilter);
-  } catch(e) {
-    document.querySelectorAll('.loading').forEach(el => {
-      el.textContent = 'Gagal memuat cerita. Coba refresh halaman.';
-      el.style.cssText += ';color:var(--rust)';
-    });
-  }
+    const r = localStorage.getItem(KEY);
+    return r ? JSON.parse(r) : defaultData();
+  } catch(e) { return defaultData(); }
 }
 
-// ── NAV ──
+function setData(d) { localStorage.setItem(KEY, JSON.stringify(d)); }
+
+function defaultData() {
+  return {
+    stories: [
+      { id:'s0', type:'standalone', genre:'Short Story', lang:'Indonesian', status:'published',
+        title:'Tangki yang Tak Pernah Kosong',
+        excerpt:'Pukul tiga lima puluh pagi, Nara membuka mata sebelum alarm berbunyi. Ia memasak untuk semua orang yang ia cintai — dan diam-diam berharap ada yang melihatnya, bukan hanya hasil masakannya.',
+        content:'Pukul tiga lima puluh pagi, Nara membuka mata sebelum alarm berbunyi.\n\nGelap masih menguasai kamar. Di sebelahnya, Dito tidur miring membelakangi, napasnya teratur dan dalam. Di ranjang kecil di sudut ruangan, Kira — dua tahun tiga bulan — meringkuk seperti udang, selimut sudah separuh melorot.\n\nNara diam sejenak. Menatap langit-langit.\n\nSemalam aku minta, dan aku dibangunkan.\n\nIa tersenyum kecil, sendiri, dalam gelap.\n\nIa tidak menyalakan lampu dapur yang besar. Hanya lampu bawah kabinet, yang kuning dan hangat, supaya tidak membangunkan siapa-siapa. Ia sudah tahu mau masak apa sejak dua hari lalu — nasi uduk, ayam ungkep yang digoreng kering, sambal tomat, dan perkedel jagung yang Dito suka sejak pacaran dulu.\n\nTangannya bergerak sendiri. Mencuci beras, mengiris bawang, memeras santan dari yang instan karena yang segar belum sempat ia beli kemarin. Tidak apa-apa, pikirnya. Tetap enak kalau bumbunya benar.\n\nAda bagian kecil dari dirinya yang sedang berbicara, selagi memasak. Bukan suara keras. Lebih seperti bisikan di bawah suara minyak yang mendesis.\n\nSemoga Dito sadar ini bukan masakan biasa.\nSemoga ia tanya, "Kamu bangun jam berapa?"\nSemoga ia bilang sesuatu.\n\nBukan pujian yang berlebihan. Bukan hal besar. Hanya — sesuatu.\n\nIa mengaduk sambal, mencicipinya, menambah sedikit garam. Di luar, langit mulai abu-abu.\n\nKira bangun duluan, seperti biasa, dengan suara yang tidak bisa disebut pelan. Nara sudah siap — sudah mandi, sudah berpakaian, sudah menata meja.\n\n"Mamaaaa—"\n\n"Sini, sayang."\n\nKira berlari dengan kaki-kaki gemuknya, menabrak betis Nara, memeluk lutut. Nara mengangkatnya, mencium pipinya yang hangat dan sedikit basah karena ngiler, dan sesuatu di dadanya langsung penuh.\n\nIni. Ini yang membuatnya rela bangun jam empat pagi.\n\nDito muncul kemudian, rambut berantakan, mengucek mata. Ia melihat meja makan — nasi uduk dalam panci, ayam yang masih mengepul, perkedel yang ditata rapi.\n\n"Wah," katanya.\n\nIa duduk. Mengambil piring. Menyendok nasi. Lalu mengambil Kira dari gendongan Nara, mendudukkannya di kursi tinggi, mulai menyuapi.\n\n"Enak, Ra?" tanya Nara, duduk di seberang.\n\n"Mm." Dito mengangguk, matanya pada Kira yang susah disuapi. "Ayo, Kira, mulutnya dibuka—"\n\nNara makan sendiri.\n\nSambalnya memang enak. Ayamnya matang sempurna. Tapi ada rasa lain yang ikut masuk ke tenggorokan, yang tidak bisa ia definisikan, yang tidak ada di resep mana pun.\n\nIa tidak bilang apa-apa. Ia tidak tahu harus bilang apa. Atau mungkin — ia tahu. Tapi merasa seharusnya tidak perlu bilang.\n\nSeharusnya terlihat sendiri, kan?\n\nSiang itu, Kira baru bangun dari tidur siang dengan pipi yang merah dan rambut yang kacau. Nara menyisirinya pelan, mengikat dua kuncir kecil, lalu menatap mereka berdua di cermin.\n\nNara melihat dirinya sendiri.\n\nSudah lama ia tidak benar-benar melihat.\n\nIa perempuan tiga puluh satu tahun yang akhir-akhir ini selalu tergesa. Rambutnya jarang diblow. Bajunya dipilih berdasarkan mudah dicuci atau tidak. Terakhir kali ia beli lipstik untuk dirinya sendiri — bukan karena habis, tapi karena ingin — ia tidak ingat kapan.\n\nTapi siang ini, entah kenapa, ia ingin.\n\nIa pakai foundation tipis. Mascara. Lipstik warna tanah yang dulu Dito bilang cocok untuknya — waktu mereka masih pacaran, waktu ia masih diperhatikan dengan cara yang berbeda, waktu Dito masih memandangnya lama-lama di restoran dan bilang, "Kamu cantik hari ini."\n\nIa memotret dirinya dan Kira. Tiga kali, sampai dapat yang bagus. Kira kebetulan senyum, matanya sipit-sipit lucu.\n\nIa kirim ke Dito.\n\nTiga titik muncul. Lalu:\n\nKiiraaaa gemes banget sih 😭😭😭\n\nNara menatap layar itu lama.\n\nHanya itu.\n\nIa menaruh ponsel menghadap bawah.\n\nDi cermin, perempuan itu masih berdiri. Dengan foundation tipis dan lipstik warna tanah dan mata yang mulai terasa panas.\n\nTidak apa-apa, ia berkata pada dirinya sendiri.\n\nTapi terasa apa-apa.\n\nMalam itu, setelah Kira tidur, Nara duduk di tepi bak mandi dan menangis pelan. Bukan tangis yang dramatis. Hanya air mata yang keluar sendiri, seperti yang sudah terlalu lama ditahan dan akhirnya menemukan celah.\n\nIa tidak marah pada Dito. Ia tahu Dito lelah. Ia tahu Dito juga mencintainya, dengan caranya — dengan tagihan yang selalu ia bayar tepat waktu, dengan pertanyaan "kamu sudah makan?" sebelum tidur, dengan punggung yang selalu ada di sebelahnya setiap malam.\n\nTapi cinta yang terasa — yang diucapkan, yang ditunjukkan, yang membuat seseorang merasa terlihat — itu berbeda.\n\nDan Nara rindu itu.\n\nBukan sebagai ibu. Sebagai perempuan.\n\nIa perempuan yang dulu punya orang-orang yang memandangnya dan bilang, kamu cantik, kamu pintar, kamu berarti. Orang tua yang memeluknya. Sahabat yang merayakan hal-hal kecilnya. Laki-laki yang sekarang jadi suaminya, yang dulu hafal pesanan kopinya dan datang lebih awal karena tidak sabar bertemu.\n\nKe mana semua itu?\n\nIa tahu jawabannya. Hidup bergerak, prioritas berubah, semua orang termasuk dirinya sendiri sudah mengalihkan fokus ke makhluk kecil dua puluh tiga bulan itu yang tidur di kamar sebelah dengan mulut sedikit terbuka.\n\nDan ia tidak menyesal. Tidak sedikit pun.\n\nTapi tangki itu — yang selama bertahun-tahun selalu penuh, yang dulu ia ambil dengan bebas — sekarang terasa seperti sumur di musim kemarau.\n\nMasih ada airnya. Tapi ia harus menunduk jauh untuk menyentuhnya.\n\nIa keluar dari kamar mandi.\n\nDito masih terjaga, menatap ponsel. Ia melihat Nara, lalu melihat matanya.\n\n"Kamu nangis?"\n\nNara menggeleng. Lalu mengangguk.\n\n"Kenapa?"\n\nIa duduk di tepi ranjang. Dito menaruh ponsel.\n\n"Aku..." Nara memulai, lalu berhenti. Susah sekali mengucapkannya tanpa terdengar seperti menuntut, seperti tidak bersyukur, seperti ibu yang egois. "Aku hanya... kadang pengen diperhatiin juga. Bukan cuma Kira."\n\nDito diam.\n\n"Tadi aku kirim foto kita. Kamu cuma bilang Kira gemas."\n\n"Memang—"\n\n"Aku tahu." Nara memotong, pelan. "Kira memang gemas. Tapi aku juga ada di foto itu, To. Aku yang dandan. Aku yang milih angle-nya. Aku juga mau dibilang sesuatu. Walau cuma satu kata."\n\nHening.\n\nDi luar, hujan mulai turun pelan.\n\nDito mengulurkan tangan. Menggenggam tangan Nara.\n\n"Kamu cantik tadi," katanya. Pelan, tapi serius. "Aku lihat fotonya. Aku pikir dalam hati. Tapi aku nggak bilang."\n\n"Kenapa?"\n\nIa menggeleng kecil. "Lupa. Atau... nggak kepikiran harus diucapkan."\n\nNara mengangguk pelan. Matanya panas lagi.\n\n"Itu yang aku butuhkan, To. Diucapkan. Sesederhana itu."\n\nTidak ada resolusi besar malam itu.\n\nDito tidak tiba-tiba berubah jadi suami yang berbeda. Nara tidak langsung sembuh dari sesuatu yang bahkan belum punya nama.\n\nTapi tangan itu masih menggenggamnya ketika mereka berbaring. Dan sebelum Dito tertidur, dalam gelap, ia berkata pelan:\n\n"Makanan pagi tadi enak banget. Kamu bangun jam berapa?"\n\nNara menatap langit-langit.\n\nSenyumnya muncul sendiri, di dalam gelap, seperti semalam.\n\n"Jam empat," jawabnya.\n\n"Gila kamu," katanya. Bukan pujian yang puitis. Tapi nadanya — nadanya seperti kagum.\n\nDan untuk malam ini, itu cukup.\n\nTangki itu, sedikit, terisi kembali.\n\nSeorang ibu juga butuh cinta yang tak pernah habis — seperti yang ia berikan, setiap hari, tanpa henti, kepada semua orang yang ia cintai.',
+        date:'2026-06-05' },
+      { id:'s1', type:'standalone', genre:'Short Story', lang:'English', status:'published',
+        title:'The Woman Who Rehearsed',
+        excerpt:'She had practiced the conversation a hundred times in her head. But when the moment came, she said something entirely different — and she meant every word.',
+        content:'For eleven years, Mara had rehearsed the conversation.\n\nIn the shower. On the train. In the five minutes before falling asleep when honesty feels safest because no one is listening. She had the words arranged perfectly — calm, logical, impossible to dismiss.\n\nSo when her mother finally asked, "Are you happy?", Mara opened her mouth to deliver the rehearsed answer.\n\nInstead, she started crying.\n\nNot the polite kind. The kind that comes from somewhere you forgot was still tender. Her mother didn\'t say anything. She just moved closer on the couch until their shoulders were touching — the same way she used to when Mara was seven and the world felt too large.\n\n"I don\'t know," Mara finally said. "But I think I\'m finding out."\n\nIt wasn\'t the speech she prepared. It was better. It was true.',
+        date:'2026-05-15' },
+      { id:'s2', type:'standalone', genre:'Flash Fiction', lang:'Indonesian', status:'published',
+        title:'Kota Tanpa Nama',
+        excerpt:'Ada kota di antara mimpi dan bangun. Hanya bisa dikunjungi oleh mereka yang tahu cara melupakannya.',
+        content:'Kota itu tidak ada di peta manapun.\n\nTapi semua orang pernah ke sana — sebentar, di ujung tidur, tepat sebelum mata terbuka. Jalanannya terbuat dari hal-hal yang hampir kamu katakan. Rumah-rumahnya dibangun dari keputusan yang ditunda.\n\nAda toko di sudut jalan yang menjual percakapan yang tidak pernah terjadi. Ada taman tempat orang-orang duduk bersama dengan versi diri mereka yang berbeda pilihan.\n\nKamu pernah ke sana juga.\n\nKamu tidak ingat namanya karena kota itu tidak punya nama. Tapi kadang, di tengah siang yang terlalu ramai, kamu merasa seperti baru saja pulang dari tempat yang sangat akrab — dan tidak bisa menjelaskan mengapa.',
+        date:'2026-05-10' }
+    ],
+    novels: [
+      { id:'n1', genre:'Novel', lang:'Indonesian', status:'published',
+        episodeLabel:'Bab',
+        title:'Jarak Antara Dua Bintang',
+        excerpt:'Dua orang asing. Satu perjalanan mustahil melintasi dunia yang tidak lagi mengikuti peta yang mereka kenal. Tentang apa yang bertahan ketika semua yang familiar menghilang.',
+        date:'2026-05-20',
+        episodes: [
+          { id:'e1', title:'Peta yang Tidak Seharusnya Ada', status:'published', date:'2026-05-20',
+            content:'Malam itu langit tidak berbintang.\n\nLia berdiri di tepi jembatan yang sudah lama tidak dilintasi siapapun, menatap air hitam di bawahnya yang memantulkan cahaya kota yang mulai meredup. Dalam tasnya ada selembar peta — peta yang seharusnya tidak ada, menuju tempat yang seharusnya tidak mungkin.\n\nDan di ujung jembatan yang lain, seseorang berdiri membelakanginya.\n\nDia tidak tahu namanya. Tidak tahu asalnya. Yang dia tahu hanya satu hal: peta di tangannya menunjuk ke arah yang sama.\n\n"Kamu juga mau ke sana?" suara itu memecah keheningan.\n\nLia tidak menjawab langsung. Dia hanya mengangguk pelan, dan untuk pertama kalinya dalam waktu yang sangat lama, dia tidak merasa sendirian dengan pertanyaan yang tidak bisa dijawab siapapun.' },
+          { id:'e2', title:'Nama yang Dipinjam', status:'published', date:'2026-05-22',
+            content:'Namanya Rayan. Atau setidaknya itulah yang dia katakan.\n\nLia tidak yakin apakah itu nama aslinya — ada sesuatu di cara dia mengucapkannya, seperti seseorang yang baru saja memilih nama dari daftar panjang dan belum terbiasa memakainya.\n\nMereka berjalan dalam diam selama dua jam pertama. Bukan diam yang canggung, tapi diam yang terasa seperti kesepakatan — bahwa tidak ada yang perlu dijelaskan dulu sebelum mereka tahu ke mana perginya.\n\n"Kamu sudah lama punya peta itu?" Rayan akhirnya bertanya.\n\n"Tiga hari," kata Lia. "Kamu?"\n\n"Semalam."\n\nLia menatapnya. "Dan kamu langsung pergi?"\n\nDia mengangkat bahu. "Beberapa hal tidak bisa ditunda."\n\nLia tidak bertanya apa yang dia tinggalkan. Dia tahu — karena dia juga meninggalkan sesuatu. Dan keduanya memilih untuk tidak melihat ke belakang.' }
+        ]
+      }
+    ]
+  };
+}
+
+// ═══════════════════════════════════════════
+// NAV
+// ═══════════════════════════════════════════
 function showView(name) {
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
   document.getElementById('view-' + name).classList.add('active');
   window.scrollTo(0,0);
-  if(name==='home') renderHomeGrid();
-  if(name==='stories') renderStoriesGrid(currentFilter);
+  if (name==='home') renderHomeGrid();
+  if (name==='stories') renderStoriesGrid(currentFilter);
+  if (name==='admin') renderAdminList();
   setTimeout(observeReveals, 100);
 }
 
-// ── REVEAL ──
+// ═══════════════════════════════════════════
+// REVEAL
+// ═══════════════════════════════════════════
 const ro = new IntersectionObserver(entries => {
   entries.forEach(e => { if(e.isIntersecting){e.target.classList.add('visible');ro.unobserve(e.target);} });
 },{threshold:0.1});
-function observeReveals(){document.querySelectorAll('.reveal:not(.visible)').forEach(el=>ro.observe(el));}
 
-// ── RENDER GRIDS ──
+function observeReveals() {
+  document.querySelectorAll('.reveal:not(.visible)').forEach(el => ro.observe(el));
+}
+
+// ═══════════════════════════════════════════
+// CARDS
+// ═══════════════════════════════════════════
+let currentFilter = 'all';
+
 function renderHomeGrid() {
+  const d = getData();
   const items = [
-    ...allData.novels.map(n=>({...n,_type:'novel'})),
-    ...allData.stories.map(s=>({...s,_type:'standalone'}))
+    ...d.novels.filter(n=>n.status==='published').map(n=>({...n,_type:'novel'})),
+    ...d.stories.filter(s=>s.status==='published').map(s=>({...s,_type:'standalone'}))
   ].slice(0,3);
   const g = document.getElementById('home-grid');
-  if(!dataLoaded){g.innerHTML='<div class="loading">Memuat cerita</div>';return;}
-  g.innerHTML = items.length ? '' : '<div style="padding:3rem;color:var(--muted);font-family:Cormorant Garamond,serif;font-size:1.3rem;font-style:italic">Belum ada cerita.</div>';
+  g.innerHTML = items.length ? '' : '<div style="padding:3rem;color:var(--muted);font-family:Cormorant Garamond,serif;font-size:1.3rem;font-weight:300;font-style:italic">Belum ada cerita.</div>';
   items.forEach((s,i) => g.appendChild(makeCard(s,i)));
   observeReveals();
 }
 
 function renderStoriesGrid(filter) {
   currentFilter = filter;
+  const d = getData();
   let items = [
-    ...allData.novels.map(n=>({...n,_type:'novel'})),
-    ...allData.stories.map(s=>({...s,_type:'standalone'}))
+    ...d.novels.filter(n=>n.status==='published').map(n=>({...n,_type:'novel'})),
+    ...d.stories.filter(s=>s.status==='published').map(s=>({...s,_type:'standalone'}))
   ];
   if(filter!=='all') items = items.filter(s => s.lang===filter || s.genre===filter);
   const g = document.getElementById('stories-grid');
-  if(!dataLoaded){g.innerHTML='<div class="loading">Memuat cerita</div>';return;}
-  g.innerHTML = items.length ? '' : '<div style="padding:3rem;color:var(--muted);font-family:Cormorant Garamond,serif;font-size:1.3rem;font-style:italic">Tidak ada cerita di kategori ini.</div>';
+  g.innerHTML = items.length ? '' : '<div style="padding:3rem;color:var(--muted);font-family:Cormorant Garamond,serif;font-size:1.3rem;font-weight:300;font-style:italic">Tidak ada cerita di kategori ini.</div>';
   items.forEach((s,i) => g.appendChild(makeCard(s,i)));
   observeReveals();
 }
 
-function filterStories(f,btn){
+function filterStories(f, btn) {
   document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
   btn.classList.add('active');
   renderStoriesGrid(f);
 }
 
-// ── CARD ──
-function makeCard(s,i){
-  const isNovel = s._type==='novel';
-  const epCount = isNovel ? (s.episodes||[]).length : 0;
+function makeCard(s, i) {
+  const isNovel = s._type === 'novel';
+  const epCount = isNovel ? (s.episodes||[]).filter(e=>e.status==='published').length : 0;
   const div = document.createElement('div');
-  div.className='story-card reveal';
-  div.innerHTML=`
-    ${isNovel?'<div class="card-badge">Novel</div>':''}
+  div.className = 'story-card reveal';
+  div.innerHTML = `
+    ${isNovel ? '<div class="card-badge">Novel</div>' : ''}
     <div class="card-top">
       <span class="card-genre">${s.genre}</span>
       <span class="card-lang">${s.lang==='Indonesian'?'ID':s.lang==='English'?'EN':'ID/EN'}</span>
     </div>
     <h3 class="card-title">${s.title}</h3>
     <p class="card-excerpt">${s.excerpt}</p>
-    ${isNovel?`<div class="card-chapters">✦ ${epCount} ${s.episodeLabel||'Episode'} tersedia</div>`:''}
+    ${isNovel ? `<div class="card-chapters">✦ ${epCount} ${s.episodeLabel||'Episode'} tersedia</div>` : ''}
     <div class="card-meta" style="margin-top:${isNovel?'0.75rem':'0'}">
       <span>${s.genre}</span><div class="meta-dot"></div>
       <span>${s.lang}</span><div class="meta-dot"></div>
@@ -299,14 +572,18 @@ function makeCard(s,i){
   return div;
 }
 
-// ── NOVEL PAGE ──
-function openNovelPage(novelId){
-  const novel = allData.novels.find(n=>n.id===novelId);
+// ═══════════════════════════════════════════
+// NOVEL PAGE
+// ═══════════════════════════════════════════
+function openNovelPage(novelId) {
+  const d = getData();
+  const novel = d.novels.find(n=>n.id===novelId);
   if(!novel) return;
-  const eps = novel.episodes||[];
-  const label = novel.episodeLabel||'Episode';
-  const epRows = eps.length
-    ? eps.map((ep,i)=>`
+  const pubEps = (novel.episodes||[]).filter(e=>e.status==='published');
+  const label = novel.episodeLabel || 'Episode';
+
+  const epRows = pubEps.length
+    ? pubEps.map((ep,i) => `
         <div class="episode-row" onclick="openReader('${novelId}','${ep.id}')">
           <div class="episode-row-left">
             <div class="episode-num-label">${label} ${i+1}</div>
@@ -315,20 +592,22 @@ function openNovelPage(novelId){
               <div class="episode-date">${fmtDate(ep.date)}</div>
             </div>
           </div>
-          <span style="font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold)">↗ Baca</span>
+          <span class="episode-status-badge ep-published">↗ Baca</span>
         </div>`).join('')
-    : '<div style="padding:2rem;text-align:center;color:var(--muted);font-style:italic">Belum ada episode.</div>';
+    : '<div class="episode-empty">Belum ada episode yang dipublikasikan.</div>';
 
-  document.getElementById('novel-page-content').innerHTML=`
+  document.getElementById('novel-page-content').innerHTML = `
     <button class="reader-back" onclick="showView('stories')">← Kembali</button>
-    <div class="novel-page-meta">
-      <span class="novel-meta-item"><span>Genre</span>${novel.genre}</span>
-      <span class="novel-meta-item"><span>Bahasa</span>${novel.lang}</span>
-      <span class="novel-meta-item"><span>${label}</span>${eps.length}</span>
+    <div class="novel-page-header">
+      <div class="novel-page-meta">
+        <span class="novel-meta-item"><span>Genre</span>${novel.genre}</span>
+        <span class="novel-meta-item"><span>Bahasa</span>${novel.lang}</span>
+        <span class="novel-meta-item"><span>${label}</span>${pubEps.length}</span>
+      </div>
+      <h1 class="novel-page-title">${novel.title}</h1>
+      <p class="novel-page-synopsis">${novel.excerpt}</p>
+      ${pubEps.length ? `<button class="btn-dark" onclick="openReader('${novelId}','${pubEps[0].id}')">Mulai Membaca</button>` : ''}
     </div>
-    <h1 class="novel-page-title">${novel.title}</h1>
-    <p class="novel-page-synopsis">${novel.excerpt}</p>
-    ${eps.length?`<button class="btn-dark" onclick="openReader('${novelId}','${eps[0].id}')">Mulai Membaca</button>`:''}
     <div class="novel-divider"></div>
     <p class="section-eyebrow" style="margin-bottom:1.5rem">Daftar ${label}</p>
     <div class="episode-list">${epRows}</div>
@@ -336,37 +615,50 @@ function openNovelPage(novelId){
   showView('novel');
 }
 
-// ── READER ──
-function openReader(id, epId){
-  let title,genre,lang,date,content,epLabel=null,epNum=null,novelId=null,novelTitle=null,prevEpId=null,nextEpId=null;
-  if(epId){
-    const novel = allData.novels.find(n=>n.id===id);
+// ═══════════════════════════════════════════
+// READER
+// ═══════════════════════════════════════════
+function openReader(id, epId) {
+  const d = getData();
+  let title, genre, lang, date, content, epLabel = null, epNum = null, novelId = null, novelTitle = null;
+  let prevEpId = null, nextEpId = null;
+
+  if(epId) {
+    // Novel episode
+    const novel = d.novels.find(n=>n.id===id);
     if(!novel) return;
-    const eps = novel.episodes||[];
-    const ep = eps.find(e=>e.id===epId);
+    const pubEps = (novel.episodes||[]).filter(e=>e.status==='published');
+    const ep = pubEps.find(e=>e.id===epId);
     if(!ep) return;
-    const idx = eps.findIndex(e=>e.id===epId);
-    title=ep.title;genre=novel.genre;lang=novel.lang;date=ep.date;content=ep.content;
-    epLabel=novel.episodeLabel||'Episode';epNum=idx+1;novelId=novel.id;novelTitle=novel.title;
-    prevEpId=idx>0?eps[idx-1].id:null;
-    nextEpId=idx<eps.length-1?eps[idx+1].id:null;
+    const idx = pubEps.findIndex(e=>e.id===epId);
+    title = ep.title; genre = novel.genre; lang = novel.lang; date = ep.date; content = ep.content;
+    epLabel = novel.episodeLabel || 'Episode';
+    epNum = idx + 1; novelId = novel.id; novelTitle = novel.title;
+    prevEpId = idx > 0 ? pubEps[idx-1].id : null;
+    nextEpId = idx < pubEps.length-1 ? pubEps[idx+1].id : null;
   } else {
-    const s = allData.stories.find(s=>s.id===id);
+    const s = d.stories.find(s=>s.id===id);
     if(!s) return;
-    title=s.title;genre=s.genre;lang=s.lang;date=s.date;content=s.content;
+    title = s.title; genre = s.genre; lang = s.lang; date = s.date; content = s.content;
   }
-  const paras=(content||'').split('\n\n').filter(p=>p.trim()).map(p=>`<p>${p.replace(/\n/g,'<br>')}</p>`).join('');
-  const navHtml=epId?`
+
+  const paras = (content||'').split('\n\n').filter(p=>p.trim()).map(p=>`<p>${p.replace(/\n/g,'<br>')}</p>`).join('');
+
+  const navHtml = epId ? `
     <div class="reader-nav">
-      ${prevEpId?`<button class="btn-text" onclick="openReader('${novelId}','${prevEpId}')">← ${epLabel} Sebelumnya</button>`:'<span></span>'}
+      ${prevEpId ? `<button class="btn-text" onclick="openReader('${novelId}','${prevEpId}')">← ${epLabel} Sebelumnya</button>` : '<span></span>'}
       <button class="btn-text" onclick="openNovelPage('${novelId}')">↑ Daftar ${epLabel}</button>
-      ${nextEpId?`<button class="btn-text" onclick="openReader('${novelId}','${nextEpId}')">${epLabel} Berikutnya →</button>`:'<span></span>'}
-    </div>`:'';
-  document.getElementById('reader-content').innerHTML=`
-    <button class="reader-back" onclick="${epId?`openNovelPage('${novelId}')`:"showView('stories')"}">← Kembali</button>
-    ${novelTitle?`<div class="reader-breadcrumb">${novelTitle} <span>/ ${epLabel} ${epNum}</span></div>`:''}
-    <div class="reader-meta"><span class="reader-genre">${genre}</span><span class="reader-lang">${lang}</span></div>
-    ${epLabel?`<div class="reader-ep-label">${epLabel} ${epNum}</div>`:''}
+      ${nextEpId ? `<button class="btn-text" onclick="openReader('${novelId}','${nextEpId}')">${epLabel} Berikutnya →</button>` : '<span></span>'}
+    </div>` : '';
+
+  document.getElementById('reader-content').innerHTML = `
+    <button class="reader-back" onclick="${epId ? `openNovelPage('${novelId}')` : "showView('stories')"}">← Kembali</button>
+    ${novelTitle ? `<div class="reader-breadcrumb">${novelTitle} <span>/ ${epLabel} ${epNum}</span></div>` : ''}
+    <div class="reader-meta">
+      <span class="reader-genre">${genre}</span>
+      <span class="reader-lang">${lang}</span>
+    </div>
+    ${epLabel ? `<div class="reader-ep-label">${epLabel} ${epNum}</div>` : ''}
     <h1 class="reader-title">${title}</h1>
     <p class="reader-byline">oleh Narai</p>
     <p class="reader-date">${fmtDate(date)}</p>
@@ -377,14 +669,325 @@ function openReader(id, epId){
   showView('reader');
 }
 
-function fmtDate(d){
-  if(!d) return '';
-  try{return new Date(d).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});}
-  catch(e){return d;}
+// ═══════════════════════════════════════════
+// ADMIN — STORY LIST
+// ═══════════════════════════════════════════
+let adminTab = 'all';
+
+function switchAdminTab(tab, btn) {
+  adminTab = tab;
+  document.querySelectorAll('.admin-tab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderAdminList();
 }
 
+function renderAdminList() {
+  const d = getData();
+  const list = document.getElementById('admin-list');
+  const empty = document.getElementById('admin-empty');
+  list.innerHTML = '';
+
+  let novels = d.novels;
+  let stories = d.stories;
+  if(adminTab==='novel') stories=[];
+  if(adminTab==='short') novels=[];
+
+  if(!novels.length && !stories.length) { empty.style.display='block'; return; }
+  empty.style.display='none';
+
+  // Novels with collapsible episode manager
+  novels.forEach(novel => {
+    const epCount = (novel.episodes||[]).length;
+    const wrapper = document.createElement('div');
+    wrapper.style.marginBottom = '0.75rem';
+    wrapper.innerHTML = `
+      <div class="admin-row">
+        <div class="admin-row-left" onclick="editStory('${novel.id}','novel')">
+          <div class="admin-row-title">📖 ${novel.title}</div>
+          <div class="admin-row-meta">
+            <span>Novel</span><span>·</span><span>${novel.lang}</span><span>·</span>
+            <span style="color:${novel.status==='published'?'var(--gold)':'var(--muted-light)'}">${novel.status}</span>
+            <span>·</span><span>${epCount} ${novel.episodeLabel||'Episode'}</span>
+          </div>
+        </div>
+        <div class="admin-row-actions">
+          <button class="btn-chapters" onclick="event.stopPropagation();toggleEpPanel('ep-panel-${novel.id}')">Episodes</button>
+          <button class="btn-edit" onclick="event.stopPropagation();editStory('${novel.id}','novel')">Edit</button>
+          <button class="btn-delete" onclick="event.stopPropagation();confirmDelete('novel','${novel.id}')">Hapus</button>
+        </div>
+      </div>
+      <div class="novel-ep-body" id="ep-panel-${novel.id}">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:0.75rem 0;margin-bottom:0.5rem;border-bottom:1px solid var(--gold-dim)">
+          <span style="font-size:0.72rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted)">Daftar ${novel.episodeLabel||'Episode'}</span>
+          <button class="btn-gold" style="font-size:0.72rem;padding:0.4rem 0.9rem" onclick="showEpForm('${novel.id}')">+ Tambah ${novel.episodeLabel||'Episode'}</button>
+        </div>
+        ${renderEpRows(novel)}
+      </div>
+    `;
+    list.appendChild(wrapper);
+  });
+
+  // Standalone stories
+  stories.forEach(s => {
+    const row = document.createElement('div');
+    row.className = 'admin-row';
+    row.style.marginBottom = '0.75rem';
+    row.innerHTML = `
+      <div class="admin-row-left" onclick="editStory('${s.id}','story')">
+        <div class="admin-row-title">${s.title}</div>
+        <div class="admin-row-meta">
+          <span>${s.genre}</span><span>·</span><span>${s.lang}</span><span>·</span>
+          <span style="color:${s.status==='published'?'var(--gold)':'var(--muted-light)'}">${s.status}</span>
+        </div>
+      </div>
+      <div class="admin-row-actions">
+        <button class="btn-edit" onclick="event.stopPropagation();editStory('${s.id}','story')">Edit</button>
+        <button class="btn-delete" onclick="event.stopPropagation();confirmDelete('story','${s.id}')">Hapus</button>
+      </div>
+    `;
+    list.appendChild(row);
+  });
+}
+
+function renderEpRows(novel) {
+  const eps = novel.episodes||[];
+  if(!eps.length) return `<div style="padding:1rem;color:var(--muted);font-style:italic;font-size:0.9rem">Belum ada episode.</div>`;
+  return eps.map((ep,i) => `
+    <div class="ep-admin-row">
+      <div style="flex:1">
+        <div class="ep-admin-title">${novel.episodeLabel||'Episode'} ${i+1}: ${ep.title}</div>
+        <div class="ep-admin-meta">${fmtDate(ep.date)} · <span style="color:${ep.status==='published'?'var(--gold)':'var(--muted-light)'}">${ep.status}</span></div>
+      </div>
+      <div class="ep-admin-actions">
+        <button class="btn-edit" onclick="editEpisode('${novel.id}','${ep.id}')">Edit</button>
+        <button class="btn-delete" onclick="confirmDelete('episode','${ep.id}','${novel.id}')">Hapus</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function toggleEpPanel(id) {
+  const panel = document.getElementById(id);
+  if(panel) panel.classList.toggle('open');
+}
+
+// ═══════════════════════════════════════════
+// STORY FORM
+// ═══════════════════════════════════════════
+function showStoryForm() {
+  const f = document.getElementById('story-form');
+  f.style.display='block';
+  document.getElementById('form-title').textContent='Cerita Baru';
+  document.getElementById('editId').value='';
+  document.getElementById('storyTitle').value='';
+  document.getElementById('storyGenre').value='Short Story';
+  document.getElementById('storyLang').value='Indonesian';
+  document.getElementById('storyStatus').value='published';
+  document.getElementById('episodeLabel').value='';
+  document.getElementById('storyExcerpt').value='';
+  document.getElementById('storyContent').value='';
+  document.getElementById('form-msg').textContent='';
+  toggleEpisodeFields();
+  f.scrollIntoView({behavior:'smooth',block:'start'});
+  document.getElementById('ep-form').style.display='none';
+}
+
+function editStory(id, type) {
+  const d = getData();
+  let s;
+  if(type==='novel') s = d.novels.find(n=>n.id===id);
+  else s = d.stories.find(st=>st.id===id);
+  if(!s) return;
+
+  const f = document.getElementById('story-form');
+  f.style.display='block';
+  document.getElementById('form-title').textContent='Edit';
+  document.getElementById('editId').value = id + '|' + type;
+  document.getElementById('storyTitle').value = s.title;
+  document.getElementById('storyGenre').value = type==='novel' ? 'Novel' : s.genre;
+  document.getElementById('storyLang').value = s.lang;
+  document.getElementById('storyStatus').value = s.status;
+  document.getElementById('episodeLabel').value = s.episodeLabel||'';
+  document.getElementById('storyExcerpt').value = s.excerpt;
+  document.getElementById('storyContent').value = s.content||'';
+  document.getElementById('form-msg').textContent='';
+  toggleEpisodeFields();
+  f.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function toggleEpisodeFields() {
+  const isNovel = document.getElementById('storyGenre').value === 'Novel';
+  document.getElementById('episode-label-group').style.display = isNovel ? 'flex' : 'none';
+  document.getElementById('content-group').style.display = isNovel ? 'none' : 'block';
+  document.getElementById('novel-note').style.display = isNovel ? 'block' : 'none';
+}
+
+function saveStory() {
+  const title = document.getElementById('storyTitle').value.trim();
+  const excerpt = document.getElementById('storyExcerpt').value.trim();
+  const content = document.getElementById('storyContent').value.trim();
+  const genre = document.getElementById('storyGenre').value;
+  const isNovel = genre === 'Novel';
+  const msg = document.getElementById('form-msg');
+
+  if(!title || !excerpt || (!isNovel && !content)) {
+    msg.textContent='⚠ Lengkapi semua field wajib.'; msg.style.color='var(--rust)'; return;
+  }
+
+  const d = getData();
+  const editVal = document.getElementById('editId').value;
+
+  if(editVal) {
+    const [eid, etype] = editVal.split('|');
+    if(etype==='novel') {
+      const idx = d.novels.findIndex(n=>n.id===eid);
+      if(idx>-1) d.novels[idx] = {...d.novels[idx], title, excerpt,
+        lang:document.getElementById('storyLang').value,
+        status:document.getElementById('storyStatus').value,
+        episodeLabel:document.getElementById('episodeLabel').value||'Episode'};
+    } else {
+      const idx = d.stories.findIndex(s=>s.id===eid);
+      if(idx>-1) d.stories[idx] = {...d.stories[idx], title, excerpt, content,
+        genre, lang:document.getElementById('storyLang').value,
+        status:document.getElementById('storyStatus').value};
+    }
+  } else {
+    const newId = 'x'+Date.now();
+    const base = {id:newId, title, excerpt,
+      lang:document.getElementById('storyLang').value,
+      status:document.getElementById('storyStatus').value,
+      date:today(), genre};
+    if(isNovel) {
+      d.novels.unshift({...base, type:'novel', episodeLabel:document.getElementById('episodeLabel').value||'Episode', episodes:[]});
+    } else {
+      d.stories.unshift({...base, type:'standalone', content});
+    }
+  }
+
+  setData(d);
+  msg.textContent='✦ Tersimpan.'; msg.style.color='var(--gold)';
+  setTimeout(()=>{cancelStoryForm();renderAdminList();},700);
+}
+
+function cancelStoryForm() {
+  document.getElementById('story-form').style.display='none';
+  document.getElementById('form-msg').textContent='';
+}
+
+// ═══════════════════════════════════════════
+// EPISODE FORM
+// ═══════════════════════════════════════════
+function showEpForm(novelId) {
+  const d = getData();
+  const novel = d.novels.find(n=>n.id===novelId);
+  if(!novel) return;
+  const label = novel.episodeLabel||'Episode';
+  const f = document.getElementById('ep-form');
+  f.style.display='block';
+  document.getElementById('ep-form-title').textContent=`Tambah ${label} — ${novel.title}`;
+  document.getElementById('ep-novel-id').value=novelId;
+  document.getElementById('ep-edit-id').value='';
+  document.getElementById('epTitle').value='';
+  document.getElementById('epStatus').value='published';
+  document.getElementById('epContent').value='';
+  document.getElementById('ep-form-msg').textContent='';
+  document.getElementById('story-form').style.display='none';
+  f.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function editEpisode(novelId, epId) {
+  const d = getData();
+  const novel = d.novels.find(n=>n.id===novelId);
+  const ep = (novel?.episodes||[]).find(e=>e.id===epId);
+  if(!ep) return;
+  const label = novel.episodeLabel||'Episode';
+  const f = document.getElementById('ep-form');
+  f.style.display='block';
+  document.getElementById('ep-form-title').textContent=`Edit ${label} — ${novel.title}`;
+  document.getElementById('ep-novel-id').value=novelId;
+  document.getElementById('ep-edit-id').value=epId;
+  document.getElementById('epTitle').value=ep.title;
+  document.getElementById('epStatus').value=ep.status;
+  document.getElementById('epContent').value=ep.content;
+  document.getElementById('ep-form-msg').textContent='';
+  document.getElementById('story-form').style.display='none';
+  f.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function saveEpisode() {
+  const title = document.getElementById('epTitle').value.trim();
+  const content = document.getElementById('epContent').value.trim();
+  const msg = document.getElementById('ep-form-msg');
+  if(!title||!content){msg.textContent='⚠ Judul dan isi wajib diisi.';msg.style.color='var(--rust)';return;}
+
+  const d = getData();
+  const novelId = document.getElementById('ep-novel-id').value;
+  const editId = document.getElementById('ep-edit-id').value;
+  const novel = d.novels.find(n=>n.id===novelId);
+  if(!novel) return;
+  if(!novel.episodes) novel.episodes=[];
+
+  if(editId) {
+    const idx = novel.episodes.findIndex(e=>e.id===editId);
+    if(idx>-1) novel.episodes[idx]={...novel.episodes[idx],title,content,status:document.getElementById('epStatus').value};
+  } else {
+    novel.episodes.push({id:'ep'+Date.now(),title,content,status:document.getElementById('epStatus').value,date:today()});
+  }
+
+  setData(d);
+  msg.textContent='✦ Episode tersimpan.';msg.style.color='var(--gold)';
+  setTimeout(()=>{cancelEpForm();renderAdminList();},700);
+}
+
+function cancelEpForm() {
+  document.getElementById('ep-form').style.display='none';
+  document.getElementById('ep-form-msg').textContent='';
+}
+
+// ═══════════════════════════════════════════
+// DELETE
+// ═══════════════════════════════════════════
+let pendingDelete = null;
+
+function confirmDelete(type, id, parentId) {
+  pendingDelete = {type, id, parentId};
+  const msgs = {novel:'Novel dan semua episodenya akan dihapus.',story:'Cerita ini akan dihapus.',episode:'Episode ini akan dihapus.'};
+  document.getElementById('delete-modal-msg').textContent = msgs[type]||'Tindakan ini tidak bisa dibatalkan.';
+  document.getElementById('delete-modal').classList.remove('hidden');
+}
+
+function closeModal() {
+  document.getElementById('delete-modal').classList.add('hidden');
+  pendingDelete=null;
+}
+
+document.getElementById('confirm-delete-btn').onclick = function(){
+  if(!pendingDelete) return;
+  const d = getData();
+  const {type,id,parentId} = pendingDelete;
+  if(type==='novel') d.novels = d.novels.filter(n=>n.id!==id);
+  if(type==='story') d.stories = d.stories.filter(s=>s.id!==id);
+  if(type==='episode') {
+    const novel = d.novels.find(n=>n.id===parentId);
+    if(novel) novel.episodes = (novel.episodes||[]).filter(e=>e.id!==id);
+  }
+  setData(d);
+  closeModal();
+  renderAdminList();
+};
+
+// ═══════════════════════════════════════════
+// UTILS
+// ═══════════════════════════════════════════
+function fmtDate(d) {
+  if(!d) return '';
+  try { return new Date(d).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'}); }
+  catch(e){return d;}
+}
+function today() { return new Date().toISOString().split('T')[0]; }
+
 // INIT
-loadData();
+renderHomeGrid();
 observeReveals();
 window.addEventListener('scroll', observeReveals);
 </script>
